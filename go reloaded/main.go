@@ -111,11 +111,11 @@ func fixPunctuationSpacing(content string) string {
 }
 
 func fixSingleQuotes(content string) string {
-	// Match content within single quotes including leading/trailing spaces
+
 	re := regexp.MustCompile(`'([^']+)'`)
 
 	return re.ReplaceAllStringFunc(content, func(m string) string {
-		// Extract inner text
+
 		matches := re.FindStringSubmatch(m)
 		if len(matches) < 2 {
 			return m
@@ -175,7 +175,6 @@ func convertWithCount(content, keyword string, transform func(string) string) st
 				tokens[j] = transform(tokens[j])
 			}
 
-			// Remove the (keyword) token itself
 			tokens = append(tokens[:i], tokens[i+1:]...)
 			continue
 		}
