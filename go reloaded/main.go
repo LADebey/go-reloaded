@@ -10,34 +10,33 @@ import (
 )
 
 func main() {
+	if len(os.Args) != 3 {
+		fmt.Println("Usage: go run main.go <input_file> <output_file>")
+		return
+	}
 
-	content, err := readFile("sample.txt")
+	inputFile := os.Args[1]
+	outputFile := os.Args[2]
+
+	content, err := readFile(inputFile)
 	if err != nil {
 		panic(err)
 	}
 
 	processedContent := convertHex(content)
-	fmt.Println("Hex process:", processedContent)
 	processedContent = convertBin(processedContent)
-	fmt.Println("Binprocessed : ", processedContent)
 	processedContent = convertUp(processedContent)
-	fmt.Println("Upprocessed : ", processedContent)
 	processedContent = convertLow(processedContent)
-	fmt.Println("Lowprocessed :", processedContent)
 	processedContent = convertCap(processedContent)
-	fmt.Println("Capprocessed :", processedContent)
 	processedContent = fixPunctuationSpacing(processedContent)
-	fmt.Println("Punctuprocessed :", processedContent)
 	processedContent = fixSingleQuotes(processedContent)
-	fmt.Println("singequotes :", processedContent)
 	processedContent = fixIndefiniteArticles(processedContent)
-	fmt.Println("fix voyel :", processedContent)
+	fmt.Println(processedContent)
 
-	err = saveFile("result.txt", processedContent)
+	err = saveFile(outputFile, processedContent)
 	if err != nil {
 		panic(err)
 	}
-	fmt.Println("All conv done ")
 }
 
 func readFile(filename string) (string, error) {
